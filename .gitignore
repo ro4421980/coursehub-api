@@ -41,6 +41,9 @@ lerna-debug.log*
 .env.*
 !.env.example
 
+# local JWT tokens for manual testing (never commit)
+/tokens
+
 # temp directory
 .temp
 .tmp
