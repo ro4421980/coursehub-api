@@ -12,6 +12,7 @@ import { WelcomeService } from './welcome.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter.js';
 import { RequestLoggerMiddleware } from './common/middleware/request-logger.middleware.js';
+import { NotificationsGateway } from './realtime/notifications.gateway.js';
 import {
   createTypeOrmOptions,
   environmentValidationSchema,
@@ -27,13 +28,18 @@ import {
       inject: [ConfigService],
       useFactory: createTypeOrmOptions,
     }),
-    ThrottlerModule.forRoot([
-      {
-        name: 'default',
-        ttl: 60_000,
-        limit: 100,
-      },
-    ]),
+    ThrottlerModule.forRoot({
+      // The global guard also sees WebSocket handlers; rate limiting is an HTTP
+      // concern, so the realtime gateway must not try to write response headers.
+      skipIf: (context) => context.getType() !== 'http',
+      throttlers: [
+        {
+          name: 'default',
+          ttl: 60_000,
+          limit: 100,
+        },
+      ],
+    }),
     CoursesModule,
     EnrollmentsModule,
     AuthModule,
@@ -42,6 +48,7 @@ import {
   providers: [
     AppService,
     WelcomeService,
+    NotificationsGateway,
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
