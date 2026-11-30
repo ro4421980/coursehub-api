@@ -6,3 +6,11 @@ coverage
 **/.env
 tokens
 docs/capturas
+
+# Evidencias de las entregas: no forman parte de la imagen
+semana-13
+semana-14
+semana-16
+semana-15/capturas
+semana-15/*.docx
+semana-15/*.pdf

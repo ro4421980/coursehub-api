@@ -1,0 +1,19 @@
+﻿PS C:\ServidorWeb\semana-15> Get-Content Dockerfile
+  1  FROM node:24-alpine AS build
+  2  WORKDIR /app
+  3  COPY package.json package-lock.json ./
+  4  RUN npm ci
+  5  COPY . .
+  6  RUN npm run build
+  7  
+  8  FROM node:24-alpine AS runtime
+  9  ENV NODE_ENV=production
+ 10  WORKDIR /app
+ 11  COPY package.json package-lock.json ./
+ 12  RUN npm ci --omit=dev && npm cache clean --force
+ 13  COPY --from=build --chown=node:node /app/dist ./dist
+ 14  USER node
+ 15  EXPOSE 3000
+ 16  HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
+ 17    CMD node -e "fetch('http://127.0.0.1:3000/api/v1/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+ 18  CMD ["node", "dist/main.js"]

@@ -1,0 +1,14 @@
+﻿PS C:\ServidorWeb\semana-15> node load-smoke.mjs
+{
+  "target": "http://127.0.0.1:3000/api/v1/courses",
+  "durationSeconds": 15,
+  "concurrency": 3,
+  "intervalMilliseconds": 500,
+  "completed": 87,
+  "ok": 87,
+  "throttled": 0,
+  "failures": 0,
+  "p50Milliseconds": 7.18,
+  "p95Milliseconds": 10.04,
+  "maxMilliseconds": 154.8
+}

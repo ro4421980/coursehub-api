@@ -1,0 +1,44 @@
+CourseHub API · verificación contrato ↔ colección
+Origen: http://localhost:3000
+Contrato: OpenAPI 3.0.0 · CourseHub API v1.0
+
+1. El contrato describe la versión explícita
+   Rutas publicadas: 12
+   Prefijo /api/v1: 12/12
+   servers: /
+
+2. Esquema de seguridad Bearer JWT
+   access-token: http / bearer / JWT
+
+3. Cada petición de la colección existe en el contrato
+   baseUrl: http://localhost:3000/api/v1
+   OK    POST /api/v1/auth/register · pública
+   OK    POST /api/v1/auth/login · pública
+   OK    GET /api/v1/courses · pública
+   OK    GET /api/v1/auth/me · protegida
+   Coincidencias: 4/4
+
+4. La colección no contiene secretos reales
+   baseUrl = http://localhost:3000/api/v1
+   email = 
+   password = (valor de práctica)
+   accessToken = (vacío)
+
+5. Ejecución real del flujo contra la API local
+   201 POST   /api/v1/auth/register  ← registro de cuenta de práctica
+   200 POST   /api/v1/auth/login  ← inicio de sesión
+       accessToken recibido: sí (3 segmentos JWT, valor no mostrado)
+   200 GET    /api/v1/courses?page=1&limit=5  ← lectura pública del catálogo
+   201 POST   /api/v1/courses  ← operación protegida: crear curso
+   200 GET    /api/v1/courses/6  ← lectura de un recurso por id
+   200 GET    /api/v1/auth/me  ← operación protegida: identidad del JWT
+
+6. Comportamiento de los errores documentados
+   401 GET    /api/v1/auth/me  ← 401 sin token
+   403 PATCH  /api/v1/courses/6  ← 403 rol insuficiente (student en PATCH)
+   404 GET    /api/v1/courses/999999  ← 404 recurso inexistente
+
+7. Forma del cuerpo de error
+   Campos presentes: statusCode, error, message, path, timestamp, requestId
+
+RESULTADO: contrato y cliente coinciden

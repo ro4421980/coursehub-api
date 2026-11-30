@@ -1,0 +1,40 @@
+[OK  ] Dockerfile multietapa · 2 etapas FROM detectadas
+[OK  ] La imagen no se ejecuta como root · USER node en la etapa final
+[OK  ] La etapa final instala solo dependencias de producción · npm ci --omit=dev
+[OK  ] El Dockerfile no copia .env ni tokens · sin COPY de .env o tokens
+[OK  ] La imagen declara un healthcheck real · GET /api/v1/ desde 127.0.0.1
+[OK  ] El Dockerfile no contiene secretos embebidos · sin JWT_SECRET ni DB_PASSWORD
+[OK  ] .dockerignore excluye secretos del contexto de build · .env y tokens excluidos
+[OK  ] Compose exige los secretos desde el entorno · ${DB_PASSWORD:?...} y ${JWT_SECRET:?...}
+[OK  ] Compose no contiene contraseñas literales · los valores se resuelven desde el entorno
+[OK  ] Compose publica la API y espera a PostgreSQL saludable · puerto 3000 + depends_on healthcheck
+[OK  ] La API responde en /api/v1 · HTTP 200 (esperado 200)
+[OK  ] Registro de una cuenta de práctica · HTTP 201 (esperado 201)
+[OK  ] El registro no devuelve contraseña ni hash · solo id, email, role y createdAt
+[OK  ] Inicio de sesión · HTTP 200 (esperado 200)
+[OK  ] El login entrega un JWT · eyJhbGciOiJI… (truncado)
+[OK  ] Catálogo público paginado · HTTP 200 (esperado 200)
+[OK  ] La respuesta paginada tiene items y meta · total=8
+[OK  ] Operación protegida: crear curso con Bearer · HTTP 201 (esperado 201)
+[OK  ] El curso creado tiene identificador · id=10
+[OK  ] Lectura del curso creado · HTTP 200 (esperado 200)
+[OK  ] El recurso leído coincide con el creado · id=10
+[OK  ] Identidad del token en /auth/me · HTTP 200 (esperado 200)
+[OK  ] La identidad corresponde a la cuenta registrada · practice-1796053484401-43390bfb@example.test
+[OK  ] Error 401 sin token · HTTP 401 (esperado 401)
+[OK  ] El error conserva el formato uniforme · statusCode, error, message, path, timestamp, requestId
+[OK  ] Error 403 con rol student · HTTP 403 (esperado 403)
+[OK  ] Error 404 de recurso inexistente · HTTP 404 (esperado 404)
+[OK  ] WebSocket /notifications responde ping → pong · {"message":"CourseHub realtime is available"}
+
+{
+  "api": "http://127.0.0.1:3000",
+  "timestamp": "2026-11-30T15:44:46.251Z",
+  "checks": 28,
+  "passed": 28,
+  "failed": 0,
+  "courseId": 10,
+  "websocket": {
+    "message": "CourseHub realtime is available"
+  }
+}

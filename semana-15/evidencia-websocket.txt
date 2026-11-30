@@ -1,0 +1,7 @@
+WebSocket: http://127.0.0.1:3000/notifications
+Transporte: websocket (sin polling)
+Conectado: id=BU5GSzELiBl_KFYZAAAE
+→ ping
+← pong {"message":"CourseHub realtime is available"}
+Desconectado: io client disconnect
+Conexión cerrada. Prueba superada.

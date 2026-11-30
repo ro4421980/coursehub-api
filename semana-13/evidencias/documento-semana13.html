@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Semana 13 - Evidencias de pruebas</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    body { font-family: Arial, sans-serif; color: #20262d; line-height: 1.45; }
+    h1 { color: #1756a9; border-bottom: 3px solid #1756a9; padding-bottom: 8px; }
+    h2 { color: #1756a9; margin-top: 24px; }
+    .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .card { background: #eef5ff; border: 1px solid #b9cff0; border-radius: 8px; padding: 12px; text-align: center; }
+    .card strong { display: block; font-size: 24px; color: #1756a9; }
+    .capture { width: 100%; border: 1px solid #bcc3ca; border-radius: 6px; margin: 8px 0 18px; page-break-inside: avoid; }
+    .note { background: #fff8dc; border-left: 5px solid #e0b000; padding: 10px 14px; }
+    code, pre { font-family: Consolas, monospace; }
+    pre { background: #1c2128; color: #dde0e4; padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .footer { margin-top: 30px; color: #69727d; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Semana 13 - Avance de Etapa 4</h1>
+  <p><strong>Curso:</strong> Servidor Web</p>
+  <p><strong>Proyecto:</strong> CourseHub API - Calidad integrada y automatizada</p>
+
+  <h2>Resumen de resultados</h2>
+  <div class="summary">
+    <div class="card"><strong>30</strong>pruebas e2e aprobadas</div>
+    <div class="card"><strong>63</strong>pruebas unitarias aprobadas</div>
+    <div class="card"><strong>4</strong>archivos e2e ejecutados</div>
+    <div class="card"><strong>CI</strong>pruebas, lint y build</div>
+  </div>
+
+  <h2>1. Pruebas unitarias</h2>
+  <p>Se ejecutó <code>npm test</code>. Vitest informó 16 archivos aprobados y 63 pruebas aprobadas.</p>
+  <img class="capture" src="02-pruebas-unitarias.png" alt="Evidencia de pruebas unitarias">
+
+  <h2>2. Pruebas HTTP e2e</h2>
+  <p>Se ejecutó <code>npm run test:e2e</code>. Se aprobaron 30 pruebas en cuatro archivos.</p>
+  <img class="capture" src="01-pruebas-e2e.png" alt="Evidencia de pruebas e2e">
+
+  <h2>3. Demostración del fallo y restauración</h2>
+  <p>Primero se introdujo deliberadamente una expectativa incorrecta en la ruta pública <code>/api/v1</code>. Vitest detectó la diferencia entre el texto esperado y la respuesta real.</p>
+  <img class="capture" src="03-demostracion-fallo.png" alt="Evidencia del fallo esperado">
+  <p>Después se restauró la expectativa original y se volvió a ejecutar el caso.</p>
+  <img class="capture" src="04-demostracion-restaurada.png" alt="Evidencia de la prueba restaurada">
+
+  <h2>4. Lint y construcción</h2>
+  <p>Las verificaciones de lint y compilación terminaron correctamente.</p>
+  <img class="capture" src="05-lint-build.png" alt="Evidencia de lint y build">
+
+  <h2>5. Integración continua</h2>
+  <p>El repositorio contiene el flujo <code>.github/workflows/ci.yml</code>, que ejecuta en GitHub Actions:</p>
+  <pre>npm ci
+npm test
+npm run test:e2e
+npm run lint
+npm run build</pre>
+
+  <div class="note">
+    <strong>Criterio cumplido:</strong> la API se valida de punta a punta con datos simulados exclusivos de pruebas, sin PostgreSQL ni archivos .env locales. El workflow proporciona una señal automática antes de integrar cambios.
+  </div>
+
+  <p class="footer">Evidencias generadas el 23 de noviembre de 2026.</p>
+</body>
+</html>

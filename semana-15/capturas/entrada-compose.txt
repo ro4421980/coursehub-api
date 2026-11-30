@@ -1,0 +1,42 @@
+﻿PS C:\ServidorWeb\semana-15> Get-Content compose.yaml
+  1  services:
+  2    database:
+  3      image: postgres:16-alpine
+  4      environment:
+  5        POSTGRES_DB: ${DB_NAME:-coursehub}
+  6        POSTGRES_USER: ${DB_USER:-postgres}
+  7        POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the local environment}
+  8      ports:
+  9        - '${DB_PORT:-5434}:5432'
+ 10      volumes:
+ 11        - coursehub-data:/var/lib/postgresql/data
+ 12      healthcheck:
+ 13        test:
+ 14          ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+ 15        interval: 5s
+ 16        timeout: 3s
+ 17        retries: 10
+ 18  
+ 19    api:
+ 20      build:
+ 21        context: ../coursehub-api
+ 22        dockerfile: ../semana-15/Dockerfile
+ 23      environment:
+ 24        NODE_ENV: ${NODE_ENV:-development}
+ 25        PORT: 3000
+ 26        DB_HOST: database
+ 27        DB_PORT: 5432
+ 28        DB_NAME: ${DB_NAME:-coursehub}
+ 29        DB_USER: ${DB_USER:-postgres}
+ 30        DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the local environment}
+ 31        JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the local environment}
+ 32        JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+ 33        CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+ 34      ports:
+ 35        - '3000:3000'
+ 36      depends_on:
+ 37        database:
+ 38          condition: service_healthy
+ 39  
+ 40  volumes:
+ 41    coursehub-data:

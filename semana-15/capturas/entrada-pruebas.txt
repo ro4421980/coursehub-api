@@ -1,0 +1,13 @@
+﻿PS C:\ServidorWeb\coursehub-api> npm test
+ RUN  v4.1.11 C:/Users/anco_/OneDrive/Documentos/Universidad/ServidorWeb/coursehub-api
+ Test Files  16 passed (16)
+      Tests  63 passed (63)
+   Duration  6.84s (transform 1.46s, setup 0ms, import 26.98s, tests 2.74s, environment 9ms)
+
+PS C:\ServidorWeb\coursehub-api> npm run test:e2e -- --reporter=verbose
+ ✓ test/realtime.e2e-spec.ts > NotificationsGateway (WebSocket e2e) > answers ping with pong over a local WebSocket connection 86ms
+ ✓ test/auth.e2e-spec.ts > AuthController (HTTP integration) > returns 200 for a valid login without exposing password data 23ms
+ ✓ test/auth.e2e-spec.ts > AuthController (HTTP integration) > returns 401 for /auth/me with a tampered access token 24ms
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Duration  5.34s (transform 998ms, setup 0ms, import 11.03s, tests 3.22s, environment 2ms)
