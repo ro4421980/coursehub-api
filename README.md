@@ -25,14 +25,27 @@
 
 API REST de CourseHub construida con NestJS, TypeORM y PostgreSQL. El proyecto
 se organiza por módulos y separa el adaptador HTTP, los casos de uso y la
-persistencia. Las pruebas unitarias de la Etapa 4 se ejecutan sin base de datos
-ni red; las pruebas de integración se incorporan en la Semana 13.
+persistencia. La API usa el prefijo `/api/v1`, publica OpenAPI en `/docs` y
+cuenta con pruebas unitarias, HTTP e integración automatizadas.
 
 ## Project setup
 
 ```bash
 $ npm install
 ```
+
+## Entregas del proyecto integrador
+
+Las evidencias y guías de la última etapa están separadas por semana:
+
+- [Semana 13: pruebas HTTP repetibles y CI](semana-13/README.md)
+- [Semana 14: contrato OpenAPI y colección de Postman](semana-14/README.md)
+- [Semana 15: Docker, WebSocket y prueba de carga local](semana-15/README.md)
+- [Semana 16: entrega y defensa final](semana-16/README.md)
+
+La API REST está bajo `/api/v1`; la interfaz Swagger está en `/docs` y el JSON
+OpenAPI en `/docs/openapi.json`. La extensión WebSocket escucha en el namespace
+`/notifications`.
 
 ## Configuration
 
@@ -260,9 +273,10 @@ npm run test:cov
 npm run test:e2e
 ```
 
-Las pruebas que levantan un servidor HTTP se guardan como
-`test/*.e2e-spec.ts` y no forman parte de `npm test`. `npm run test:e2e` puede
-requerir PostgreSQL porque `test/app.e2e-spec.ts` arranca `AppModule` completo.
+Las pruebas HTTP se guardan como `test/*.e2e-spec.ts` y no forman parte de
+`npm test`. `npm run test:e2e` usa repositorios y datos simulados exclusivos de
+prueba, no importa el módulo de producción ni requiere PostgreSQL o secretos
+locales. El workflow `.github/workflows/ci.yml` ejecuta pruebas, lint y build.
 
 ## Listado navegable de cursos
 
